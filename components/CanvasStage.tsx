@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { assignIdsToElements, isTextElement, isImageElement } from '@/lib/html-utils';
 import { SelectedElement } from '@/lib/types';
 import { ResizeHandles } from './ResizeHandles';
+import { SnapGuides } from './SnapGuides';
+import { calculateSnapping, SnapGuide } from '@/lib/snapping-utils';
 
 interface CanvasStageProps {
   htmlContent: string;
@@ -20,6 +22,7 @@ export function CanvasStage({ htmlContent, onSelect, selectedElement, selectedEl
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [elementStart, setElementStart] = useState({ x: 0, y: 0 });
   const [elementRect, setElementRect] = useState<DOMRect | null>(null);
+  const [snapGuides, setSnapGuides] = useState<SnapGuide[]>([]);
 
   useEffect(() => {
     if (stageRef.current && htmlContent) {
@@ -112,7 +115,7 @@ export function CanvasStage({ htmlContent, onSelect, selectedElement, selectedEl
   }, [onSelect, onMultiSelect, selectedElements]);
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
-    if (!isDragging) return;
+    if (!isDragging || !stageRef.current) return;
 
     const deltaX = e.clientX - dragStart.x;
     const deltaY = e.clientY - dragStart.y;
@@ -127,12 +130,26 @@ export function CanvasStage({ htmlContent, onSelect, selectedElement, selectedEl
         el.element.style.top = `${currentTop + deltaY}px`;
       });
       setDragStart({ x: e.clientX, y: e.clientY });
+      setSnapGuides([]);
     } else if (selectedElement) {
       const newLeft = elementStart.x + deltaX;
       const newTop = elementStart.y + deltaY;
 
       selectedElement.element.style.left = `${newLeft}px`;
       selectedElement.element.style.top = `${newTop}px`;
+
+      const elementRect = selectedElement.element.getBoundingClientRect();
+      const stageRect = stageRef.current.getBoundingClientRect();
+      const allElements = Array.from(stageRef.current.children) as HTMLElement[];
+
+      const snapResult = calculateSnapping(elementRect, allElements, selectedElement.element, stageRect);
+
+      if (snapResult.guides.length > 0) {
+        selectedElement.element.style.left = `${snapResult.x}px`;
+        selectedElement.element.style.top = `${snapResult.y}px`;
+      }
+
+      setSnapGuides(snapResult.guides);
     }
   }, [isDragging, selectedElement, selectedElements, dragStart, elementStart]);
 
@@ -141,6 +158,7 @@ export function CanvasStage({ htmlContent, onSelect, selectedElement, selectedEl
       onContentChange(stageRef.current.innerHTML);
     }
     setIsDragging(false);
+    setSnapGuides([]);
   }, [isDragging, onContentChange]);
 
   useEffect(() => {
@@ -185,15 +203,22 @@ export function CanvasStage({ htmlContent, onSelect, selectedElement, selectedEl
               height: '720px',
             }}
             onMouseDown={handleMouseDown}
+            role="region"
+            aria-label="Canvas editing area"
+            tabIndex={0}
           >
             {!htmlContent && (
               <div className="flex flex-col items-center justify-center h-full text-slate-400">
-                <svg className="w-16 h-16 mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-16 h-16 mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
                 <p className="text-lg font-medium">Import HTML to start editing</p>
                 <p className="text-sm mt-1">Use the sidebar to get started</p>
               </div>
+            )}
+
+            {snapGuides.length > 0 && (
+              <SnapGuides guides={snapGuides} stageWidth={720} stageHeight={720} />
             )}
           </div>
 
@@ -214,6 +239,10 @@ export function CanvasStage({ htmlContent, onSelect, selectedElement, selectedEl
                 outline: 2px solid #3b82f6 !important;
                 outline-offset: 2px;
                 box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+              }
+              #${el.id}:focus-visible {
+                outline: 3px solid #3b82f6 !important;
+                outline-offset: 3px;
               }
             `).join('')}
           `}</style>

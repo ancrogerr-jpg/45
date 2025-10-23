@@ -40,8 +40,9 @@ export function ImportPanel({ onImport }: ImportPanelProps) {
         <Button
           variant="ghost"
           className="w-full justify-start text-slate-300 hover:bg-amber-600/20 hover:text-amber-300 transition-all duration-200 group"
+          aria-label="Import HTML file or code"
         >
-          <FileUp className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" />
+          <FileUp className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" aria-hidden="true" />
           Import HTML
         </Button>
       </DialogTrigger>
@@ -54,16 +55,19 @@ export function ImportPanel({ onImport }: ImportPanelProps) {
         </DialogHeader>
         <div className="space-y-6">
           <div className="bg-slate-50 p-6 rounded-lg border-2 border-dashed border-slate-300 hover:border-blue-400 transition-colors">
-            <label className="block text-sm font-semibold mb-3 text-slate-700">
-              <FileUp className="w-4 h-4 inline mr-2" />
+            <label htmlFor="html-file-upload" className="block text-sm font-semibold mb-3 text-slate-700">
+              <FileUp className="w-4 h-4 inline mr-2" aria-hidden="true" />
               Upload HTML File
             </label>
             <input
+              id="html-file-upload"
               type="file"
               accept=".html"
               onChange={handleFileUpload}
               className="block w-full text-sm text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 file:cursor-pointer file:transition-colors"
+              aria-describedby="html-file-description"
             />
+            <span id="html-file-description" className="sr-only">Select an HTML file from your computer to import</span>
           </div>
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
@@ -74,14 +78,16 @@ export function ImportPanel({ onImport }: ImportPanelProps) {
             </div>
           </div>
           <div>
-            <label className="block text-sm font-semibold mb-3 text-slate-700">
+            <label htmlFor="html-code-input" className="block text-sm font-semibold mb-3 text-slate-700">
               Paste HTML Code
             </label>
             <Textarea
+              id="html-code-input"
               placeholder="<div>Paste your HTML here...</div>"
               value={htmlInput}
               onChange={(e) => setHtmlInput(e.target.value)}
               className="min-h-[320px] font-mono text-sm bg-slate-50 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
+              aria-label="HTML code input area"
             />
           </div>
         </div>
@@ -93,8 +99,9 @@ export function ImportPanel({ onImport }: ImportPanelProps) {
             onClick={handleImport}
             disabled={!htmlInput.trim()}
             className="px-6 bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
+            aria-label="Import HTML and start editing"
           >
-            <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
             Import & Start Editing

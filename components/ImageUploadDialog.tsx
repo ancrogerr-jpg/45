@@ -116,8 +116,9 @@ export function ImageUploadDialog({ onAddImage }: ImageUploadDialogProps) {
         <Button
           variant="ghost"
           className="w-full justify-start text-slate-300 hover:bg-cyan-600/20 hover:text-cyan-300 transition-all duration-200 group"
+          aria-label="Add image to canvas"
         >
-          <ImageIcon className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" />
+          <ImageIcon className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" aria-hidden="true" />
           Add Image
         </Button>
       </DialogTrigger>
@@ -150,13 +151,15 @@ export function ImageUploadDialog({ onAddImage }: ImageUploadDialogProps) {
                   setError('');
                 }}
                 className="w-full"
+                aria-describedby="image-url-description"
               />
+              <span id="image-url-description" className="sr-only">Enter a valid URL to an image hosted online</span>
               {imageUrl && (
                 <div className="mt-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
                   <p className="text-sm text-slate-600 mb-2">Preview:</p>
                   <img
                     src={imageUrl}
-                    alt="Preview"
+                    alt="Preview of image from URL"
                     className="max-w-full h-auto max-h-64 mx-auto rounded"
                     onError={() => setError('Failed to load image preview')}
                   />
@@ -177,7 +180,9 @@ export function ImageUploadDialog({ onAddImage }: ImageUploadDialogProps) {
                   accept="image/*"
                   onChange={handleFileUpload}
                   className="block w-full text-sm text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 file:cursor-pointer file:transition-colors"
+                  aria-describedby="image-file-description"
                 />
+                <span id="image-file-description" className="sr-only">Upload an image file from your computer. Maximum size 5MB.</span>
                 <p className="text-xs text-slate-500 mt-2">
                   Supported formats: JPG, PNG, GIF, WebP (Max 5MB)
                 </p>
@@ -187,7 +192,7 @@ export function ImageUploadDialog({ onAddImage }: ImageUploadDialogProps) {
                   <p className="text-sm text-slate-600 mb-2">Preview:</p>
                   <img
                     src={uploadedImage}
-                    alt="Uploaded preview"
+                    alt="Preview of uploaded image file"
                     className="max-w-full h-auto max-h-64 mx-auto rounded"
                   />
                 </div>
@@ -197,7 +202,7 @@ export function ImageUploadDialog({ onAddImage }: ImageUploadDialogProps) {
         </Tabs>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm" role="alert" aria-live="polite">
             {error}
           </div>
         )}
@@ -216,10 +221,11 @@ export function ImageUploadDialog({ onAddImage }: ImageUploadDialogProps) {
             }}
             disabled={(!imageUrl.trim() && !uploadedImage) || isLoading}
             className="px-6 bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
+            aria-label="Add image to canvas"
           >
             {isLoading ? (
               <>
-                <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
@@ -227,7 +233,7 @@ export function ImageUploadDialog({ onAddImage }: ImageUploadDialogProps) {
               </>
             ) : (
               <>
-                <ImageIcon className="w-4 h-4 mr-2" />
+                <ImageIcon className="w-4 h-4 mr-2" aria-hidden="true" />
                 Add to Canvas
               </>
             )}

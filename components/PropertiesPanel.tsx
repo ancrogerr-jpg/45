@@ -219,7 +219,9 @@ export function PropertiesPanel({ selectedElement, onContentChange }: Properties
                   value={textContent}
                   onChange={(e) => setTextContent(e.target.value)}
                   className="min-h-[80px]"
+                  aria-describedby="text-content-description"
                 />
+                <span id="text-content-description" className="sr-only">Edit the text content of the selected element</span>
               </div>
 
               <Separator />
@@ -231,8 +233,9 @@ export function PropertiesPanel({ selectedElement, onContentChange }: Properties
                   value={fontSize}
                   onChange={(e) => setFontSize(e.target.value)}
                   placeholder="16px"
+                  aria-describedby="font-size-range"
                 />
-                <p className="text-xs text-gray-500">Range: {DEFAULT_LIMITS.fontSize.min}-{DEFAULT_LIMITS.fontSize.max}px</p>
+                <p id="font-size-range" className="text-xs text-gray-500">Range: {DEFAULT_LIMITS.fontSize.min}-{DEFAULT_LIMITS.fontSize.max}px</p>
               </div>
 
               <div className="space-y-2">
@@ -244,11 +247,13 @@ export function PropertiesPanel({ selectedElement, onContentChange }: Properties
                     value={color}
                     onChange={(e) => setColor(e.target.value)}
                     className="w-16 h-10"
+                    aria-label="Color picker"
                   />
                   <Input
                     value={color}
                     onChange={(e) => setColor(e.target.value)}
                     placeholder="#000000"
+                    aria-label="Color hex value"
                   />
                 </div>
               </div>
@@ -260,12 +265,13 @@ export function PropertiesPanel({ selectedElement, onContentChange }: Properties
                   value={fontWeight}
                   onChange={(e) => setFontWeight(e.target.value)}
                   placeholder="400, 700, bold"
+                  aria-describedby="font-weight-range"
                 />
-                <p className="text-xs text-gray-500">Range: {DEFAULT_LIMITS.fontWeight.min}-{DEFAULT_LIMITS.fontWeight.max} (multiples of 100)</p>
+                <p id="font-weight-range" className="text-xs text-gray-500">Range: {DEFAULT_LIMITS.fontWeight.min}-{DEFAULT_LIMITS.fontWeight.max} (multiples of 100)</p>
               </div>
 
-              <Button onClick={handleTextUpdate} className="w-full bg-blue-600 hover:bg-blue-700 shadow-sm">
-                <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <Button onClick={handleTextUpdate} className="w-full bg-blue-600 hover:bg-blue-700 shadow-sm" aria-label="Apply text changes">
+                <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
                 Apply Changes
@@ -282,7 +288,9 @@ export function PropertiesPanel({ selectedElement, onContentChange }: Properties
                   type="file"
                   accept="image/*"
                   onChange={handleImageUpload}
+                  aria-describedby="image-upload-description"
                 />
+                <span id="image-upload-description" className="sr-only">Upload a new image to replace the current one</span>
               </div>
 
               <Separator />
@@ -294,7 +302,9 @@ export function PropertiesPanel({ selectedElement, onContentChange }: Properties
                   value={imageSrc}
                   onChange={(e) => setImageSrc(e.target.value)}
                   placeholder="https://example.com/image.jpg"
+                  aria-describedby="image-src-description"
                 />
+                <span id="image-src-description" className="sr-only">Enter a URL to load an image from the web</span>
               </div>
 
               <div className="space-y-2">
@@ -304,7 +314,9 @@ export function PropertiesPanel({ selectedElement, onContentChange }: Properties
                   value={imageAlt}
                   onChange={(e) => setImageAlt(e.target.value)}
                   placeholder="Image description"
+                  aria-describedby="image-alt-description"
                 />
+                <span id="image-alt-description" className="sr-only">Provide descriptive text for screen readers and when image fails to load</span>
               </div>
 
               <div className="space-y-2">
@@ -331,8 +343,8 @@ export function PropertiesPanel({ selectedElement, onContentChange }: Properties
                 <p className="text-xs text-gray-500">Range: {DEFAULT_LIMITS.width.min}-{DEFAULT_LIMITS.width.max}px</p>
               </div>
 
-              <Button onClick={handleImageUpdate} className="w-full bg-blue-600 hover:bg-blue-700 shadow-sm">
-                <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <Button onClick={handleImageUpdate} className="w-full bg-blue-600 hover:bg-blue-700 shadow-sm" aria-label="Apply image changes">
+                <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
                 Apply Changes

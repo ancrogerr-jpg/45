@@ -47,8 +47,9 @@ export function Toolbar({ onAddText, onAddImage, onDelete, onExport, onImport, o
           <Button
             variant="ghost"
             className="w-full justify-start text-slate-300 hover:bg-slate-800/50 hover:text-white transition-all duration-200 group"
+            aria-label="Go to home page"
           >
-            <Home className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" />
+            <Home className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" aria-hidden="true" />
             Home
           </Button>
         </Link>
@@ -92,8 +93,9 @@ export function Toolbar({ onAddText, onAddImage, onDelete, onExport, onImport, o
             variant="ghost"
             onClick={onAddText}
             className="w-full justify-start text-slate-300 hover:bg-blue-600/20 hover:text-blue-300 transition-all duration-200 group"
+            aria-label="Add new text element to canvas"
           >
-            <Type className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" />
+            <Type className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" aria-hidden="true" />
             Add Text
           </Button>
 
@@ -104,8 +106,10 @@ export function Toolbar({ onAddText, onAddImage, onDelete, onExport, onImport, o
             onClick={onDelete}
             disabled={!hasSelection}
             className="w-full justify-start text-slate-300 hover:bg-red-600/20 hover:text-red-300 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 group"
+            aria-label="Delete selected element"
+            aria-disabled={!hasSelection}
           >
-            <Trash2 className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" />
+            <Trash2 className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" aria-hidden="true" />
             Delete
           </Button>
         </div>
@@ -119,8 +123,9 @@ export function Toolbar({ onAddText, onAddImage, onDelete, onExport, onImport, o
             variant="ghost"
             onClick={onExport}
             className="w-full justify-start text-slate-300 hover:bg-green-600/20 hover:text-green-300 transition-all duration-200 group"
+            aria-label="Export canvas as HTML file"
           >
-            <Download className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" />
+            <Download className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform" aria-hidden="true" />
             Export HTML
           </Button>
         </div>

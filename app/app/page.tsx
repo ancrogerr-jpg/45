@@ -99,8 +99,9 @@ export default function AppPage() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+      const target = e.target as HTMLElement;
 
-      if ((e.target as HTMLElement).isContentEditable) {
+      if (target.isContentEditable || target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
         return;
       }
 
@@ -123,12 +124,32 @@ export default function AppPage() {
       } else if (isCtrlOrCmd && e.key === 'y') {
         e.preventDefault();
         if (canRedo) redo();
+      } else if (e.key === 'ArrowUp' && selectedElement) {
+        e.preventDefault();
+        const currentTop = parseInt(selectedElement.element.style.top) || 0;
+        selectedElement.element.style.top = `${currentTop - (e.shiftKey ? 10 : 1)}px`;
+        handleContentChange(stageContentRef.current);
+      } else if (e.key === 'ArrowDown' && selectedElement) {
+        e.preventDefault();
+        const currentTop = parseInt(selectedElement.element.style.top) || 0;
+        selectedElement.element.style.top = `${currentTop + (e.shiftKey ? 10 : 1)}px`;
+        handleContentChange(stageContentRef.current);
+      } else if (e.key === 'ArrowLeft' && selectedElement) {
+        e.preventDefault();
+        const currentLeft = parseInt(selectedElement.element.style.left) || 0;
+        selectedElement.element.style.left = `${currentLeft - (e.shiftKey ? 10 : 1)}px`;
+        handleContentChange(stageContentRef.current);
+      } else if (e.key === 'ArrowRight' && selectedElement) {
+        e.preventDefault();
+        const currentLeft = parseInt(selectedElement.element.style.left) || 0;
+        selectedElement.element.style.left = `${currentLeft + (e.shiftKey ? 10 : 1)}px`;
+        handleContentChange(stageContentRef.current);
       }
     };
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [selectedElements, clipboard, canUndo, canRedo, undo, redo]);
+  }, [selectedElements, selectedElement, clipboard, canUndo, canRedo, undo, redo, handleContentChange]);
 
   return (
     <div className="h-screen flex bg-slate-50">
